@@ -1,0 +1,84 @@
+{
+  "name": "中文技术日报",
+  "description": "基于 RSSHub 的中文技术博客 RSS 聚合日报",
+  "version": "1.0.0",
+  "language": "zh",
+  "rsshub_base": "https://rsshub.app",
+  "fallback_rsshub": [
+    "https://rsshub.rssforever.com",
+    "https://rsshub.pseudoyu.com"
+  ],
+  "feeds": [
+    {
+      "name": "掘金热门",
+      "category": "综合技术",
+      "url": "/juejin/trending/all/weekly",
+      "priority": 1
+    },
+    {
+      "name": "InfoQ 推荐",
+      "category": "架构/工程",
+      "url": "/infoq/recommend",
+      "priority": 1
+    },
+    {
+      "name": "开源中国资讯",
+      "category": "开源动态",
+      "url": "/oschina/news",
+      "priority": 1
+    },
+    {
+      "name": "CSDN 博客精选",
+      "category": "综合技术",
+      "url": "/csdn/blog/csdnsupport",
+      "priority": 2
+    },
+    {
+      "name": "SegmentFault 热门",
+      "category": "问答/技术",
+      "url": "/segmentfault/blogs",
+      "priority": 2
+    },
+    {
+      "name": "阮一峰科技周刊",
+      "category": "科技周刊",
+      "url": "/ruanyf/weekly",
+      "priority": 1
+    },
+    {
+      "name": "知乎日报",
+      "category": "综合资讯",
+      "url": "/zhihu/daily",
+      "priority": 2
+    },
+    {
+      "name": "GitHub Trending 中文",
+      "category": "开源项目",
+      "url": "/github/trending/since=daily&spoken_language_code=zh",
+      "priority": 1
+    },
+    {
+      "name": "V2EX 技术",
+      "category": "社区讨论",
+      "url": "/v2ex/topics/latest",
+      "priority": 2
+    },
+    {
+      "name": "机器之心",
+      "category": "AI/ML",
+      "url": "/jiqizhixin",
+      "priority": 1
+    }
+  ],
+  "ai": {
+    "provider": "ark",
+    "model": "deepseek-v3.2",
+    "base_url": "https://ark.cn-beijing.volces.com/api/coding/v3",
+    "max_articles": 20,
+    "top_n": 10
+  },
+  "email": {
+    "recipient": "you@example.com",
+    "subject_prefix": "中文技术日报"
+  }
+}

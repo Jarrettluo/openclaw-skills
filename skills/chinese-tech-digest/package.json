@@ -1,0 +1,16 @@
+{
+  "name": "chinese-tech-digest",
+  "version": "1.0.0",
+  "description": "基于 RSSHub 的中文技术博客日报生成器",
+  "type": "module",
+  "scripts": {
+    "digest": "bun scripts/digest.ts",
+    "run": "./run.sh"
+  },
+  "dependencies": {
+    "xml2js": "^0.6.2"
+  },
+  "devDependencies": {
+    "@types/xml2js": "^0.4.14"
+  }
+}
