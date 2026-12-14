@@ -1,0 +1,52 @@
+/* 中文 PDF 报告 · 通用样式（WeasyPrint） */
+
+@font-face {
+  font-family: "EmojiFix";
+  src: url("file:///usr/share/fonts/truetype/noto/NotoColorEmoji.ttf");
+  unicode-range: U+1F300-1FAFF, U+2600-27BF, U+2190-21FF, U+2B00-2BFF, U+FE0F, U+2705, U+2714, U+2716, U+274C, U+26A0;
+}
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 17mm 16mm;
+  @top-right { content: "文档标题 v1.0"; font-family: "Noto Sans CJK SC"; font-size: 7.5pt; color: #94a3b8; }
+  @bottom-center { content: "第 " counter(page) " 页 / 共 " counter(pages) " 页"; font-family: "Noto Sans CJK SC"; font-size: 8pt; color: #64748b; }
+}
+@page :first { @top-right { content: none; } @bottom-center { content: none; } }
+
+html { font-size: 10.5pt; }
+body { font-family: "Noto Sans CJK SC", "EmojiFix", sans-serif; font-size: 10.5pt; line-height: 1.66; color: #0f172a; margin: 0; }
+
+.cover { text-align: center; padding-top: 72px; page-break-after: always; }
+.cover-title { font-size: 30pt; font-weight: 700; color: #0f2338; letter-spacing: 6px; }
+.cover-sub { font-size: 13pt; color: #334155; line-height: 1.9; margin-top: 20px; }
+
+nav#TOC { page-break-after: always; }
+nav#TOC ul { list-style: none; padding-left: 1.15em; margin: 0; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC li { margin: 4.5px 0; font-size: 10pt; }
+nav#TOC a { color: #1e293b; text-decoration: none; }
+nav#TOC > ul > li > a { font-weight: 700; }
+nav#TOC a::after { content: leader(".") target-counter(attr(href), page); color: #94a3b8; font-size: 9pt; }
+
+h1 { font-size: 17.5pt; color: #0f2338; border-bottom: 2.5px solid #1e3a8a; padding-bottom: 5px; margin: 26px 0 14px 0; page-break-before: always; page-break-after: avoid; }
+h1:first-of-type { page-break-before: avoid; }
+h2 { font-size: 13.5pt; color: #1e3a8a; margin: 18px 0 8px 0; page-break-after: avoid; }
+h3 { font-size: 11.5pt; color: #334155; margin: 14px 0 6px 0; page-break-after: avoid; }
+p { margin: 5px 0 7px 0; text-align: justify; }
+
+th, td { border: 1px solid #cbd5e1; padding: 4.5px 8px; font-size: 9.2pt; vertical-align: top; }
+th { background: #eff6ff; color: #1e3a8a; }
+table { border-collapse: collapse; width: 100%; margin: 9px 0 12px 0; }
+tr { page-break-inside: avoid; }
+
+code { font-family: "Noto Sans Mono CJK SC", monospace; background: #f1f5f9; border-radius: 3px; padding: 0.5px 4px; font-size: 8.8pt; }
+pre { background: #f5f7fa; border: 1px solid #e2e8f0; border-left: 3px solid #94a3b8; border-radius: 5px; padding: 8px 10px; font-size: 8.6pt; line-height: 1.55; white-space: pre-wrap; word-wrap: break-word; page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+
+figure { margin: 10px 0 12px 0; text-align: center; page-break-inside: avoid; }
+figure img, figure svg { max-width: 100%; }
+figcaption { font-size: 9pt; color: #64748b; margin-top: 5px; }
+
+#title-block-header { display: none; }
+a { color: #1d4ed8; text-decoration: none; }
